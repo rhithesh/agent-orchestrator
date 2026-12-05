@@ -23,7 +23,7 @@ jobs:
     # Keep this on Intel to exercise the x64 release target natively while
     # Swift cross-compiles and lipo-verifies the arm64 helper.
     if: contains(fromJSON(inputs.lanes), 'mac-native')
-    runs-on: macos-26-intel
+    runs-on: blacksmith-6vcpu-macos-26
     timeout-minutes: 15
     defaults:
       run:
@@ -77,7 +77,7 @@ jobs:
     # there. The control proves the check still catches what shipped through
     # v0.14.7: a bare `hdiutil create -srcfolder` image with no layout at all.
     if: contains(fromJSON(inputs.lanes), 'mac-native')
-    runs-on: macos-latest
+    runs-on: blacksmith-6vcpu-macos-26
     timeout-minutes: 15
     defaults:
       run:
@@ -124,7 +124,7 @@ jobs:
 
   typecheck:
     if: contains(fromJSON(inputs.lanes), 'frontend')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     env:
       # tsc needs Electron's types, not its binary; skip the flaky download.
@@ -133,7 +133,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -177,7 +177,7 @@ jobs:
 
   vitest:
     if: contains(fromJSON(inputs.lanes), 'frontend')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -187,7 +187,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -234,13 +234,13 @@ jobs:
 
   docs:
     if: contains(fromJSON(inputs.lanes), 'docs')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     defaults:
       run:
         working-directory: frontend/src/docs
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -264,13 +264,13 @@ jobs:
 
   boundary:
     if: contains(fromJSON(inputs.lanes), 'boundary')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     defaults:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -318,13 +318,13 @@ jobs:
 
   postcondition:
     if: contains(fromJSON(inputs.lanes), 'frontend')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     defaults:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -352,13 +352,13 @@ jobs:
 
   cloud:
     if: contains(fromJSON(inputs.lanes), 'cloud')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/cloud-client
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -379,13 +379,13 @@ jobs:
 
   product-ui:
     if: contains(fromJSON(inputs.lanes), 'product-ui')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/product-ui
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -411,7 +411,7 @@ jobs:
     # playwright.config starts `dev:web` itself (webServer); the pinned container
     # provides Chromium and its system dependencies without a live apt install.
     if: contains(fromJSON(inputs.lanes), 'frontend')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     # Two runners, half the spec files each: the suite is bound by the single
     # Vite dev server, so more workers on one runner don't help.
@@ -427,7 +427,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:

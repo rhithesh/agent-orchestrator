@@ -12,14 +12,14 @@ concurrency:
 
 jobs:
   linux-proof-artifact:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     env:
       GOMAXPROCS: "1"
       GOFLAGS: "-p=1"
       GOMEMLIMIT: 384MiB
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-go@v5

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     permissions:
       contents: read
@@ -26,7 +26,7 @@ jobs:
       full: ${{ steps.pick.outputs.full }}
       vitest: ${{ steps.pick.outputs.vitest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - name: Pick lanes
         id: pick
@@ -65,10 +65,10 @@ jobs:
   config:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.lanes), 'config')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: actions/setup-node@v4
         with:
@@ -80,7 +80,7 @@ jobs:
   ci-ok:
     if: always()
     needs: [changes, go, cli-e2e, frontend, mobile, config]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     steps:
       - name: Check lane results
