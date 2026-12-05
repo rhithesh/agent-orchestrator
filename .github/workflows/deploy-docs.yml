@@ -20,9 +20,9 @@ concurrency:
 jobs:
   build:
     if: ${{ !github.event.repository.fork }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
         with:
           fetch-depth: 0 # full history, so the sitemap's lastmod dates come from git
       - uses: actions/setup-node@v4
@@ -46,7 +46,7 @@ jobs:
   deploy:
     if: ${{ !github.event.repository.fork }}
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

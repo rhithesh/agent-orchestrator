@@ -42,7 +42,7 @@ jobs:
     name: Build linux-arm64 host package
     # Native, not cross-built: tmux compiles from source and Node is per-arch.
     # 22.04 matches the x64 build's glibc baseline.
-    runs-on: ubuntu-22.04-arm
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     timeout-minutes: 30
     env:
       # build-daemon.mjs bakes it in, so `ao remote-host link` signs in with the
@@ -53,7 +53,7 @@ jobs:
         working-directory: frontend
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
         with:
           ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4

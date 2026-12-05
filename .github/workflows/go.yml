@@ -20,7 +20,7 @@ env:
 
 jobs:
   backend-core:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -30,7 +30,7 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: ./.github/actions/setup-go-cached
         with:
@@ -59,13 +59,13 @@ jobs:
   # These packages run their tests serially inside one test binary, for minutes
   # each, so this job splits each across processes to use the runner's cores.
   storage-race:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
     defaults:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       - uses: ./.github/actions/setup-go-cached
         with:
@@ -81,7 +81,7 @@ jobs:
   # whole suite to keep the matrix cheap.
   windows-workspace:
     if: inputs.windows
-    runs-on: windows-latest
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 30
     defaults:
       run:
@@ -153,10 +153,10 @@ jobs:
         run: go test -race -count=1 -timeout=10m -run '^Test(FindInstalledBinary|WarmReadinessAndFindInstalled|PresslyGoose|Refresh|Probe|ReadinessCoordinator)' ./internal/service/agent
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       # golangci-lint type-checks against compiled dependencies, so a warm Go
       # build cache saves it most of its run.
@@ -200,10 +200,10 @@ jobs:
           # any new issue fails CI rather than being grandfathered.
 
   codegen-drift:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: useblacksmith/checkout@v1
 
       # A warm build cache spares rebuilding the pinned sqlc on every run.
       - uses: ./.github/actions/setup-go-cached
