@@ -158,7 +158,23 @@ jobs:
           github-token: ${{ github.token }}
       - name: Start the copy and watch for its window
         shell: pwsh
-        run: .github\windows-test\smoke.ps1 -Dir C:\ao-test -Out "$env:RUNNER_TEMP\shots"
+        run: |
+          Copy-Item .github\windows-test\start-test.cmd, .github\windows-test\READ-ME.txt C:\ao-test -Force
+          .github\windows-test\smoke.ps1 -Dir C:\ao-test -Out "$env:RUNNER_TEMP\shots"
+      - name: Remove what the check left behind
+        shell: pwsh
+        run: |
+          Get-Process | Where-Object { $_.Path -like "C:\ao-test*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep 5
+          Remove-Item C:\ao-test\test-data -Recurse -Force
+          Get-ChildItem C:\ao-test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: orchestrator-windows-test-checked
+          path: C:\ao-test
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() }}
         with:

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "USERPROFILE=%~dp0test-data"
-if not exist "%USERPROFILE%" mkdir "%USERPROFILE%"
+for %%D in (Downloads Desktop Documents Pictures AppData\Roaming AppData\Local) do if not exist "%USERPROFILE%\%%D" mkdir "%USERPROFILE%\%%D"
 set "AO_DATA_DIR="
 set "AO_RUN_FILE="
 set "AO_SESSION_ID="
