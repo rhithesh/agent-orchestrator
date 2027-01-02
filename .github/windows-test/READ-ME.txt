@@ -1,0 +1,6 @@
+Orchestrator test build for the blank screen when switching back to a full-screen window.
+
+Start it with start-test.cmd, not with the .exe inside "app".
+It keeps its data in the "test-data" folder here and does not use your normal Orchestrator data.
+Your projects and agent sign-ins will not be there.
+Delete this whole folder when you are done, then open your normal Orchestrator once.
